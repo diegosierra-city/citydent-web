@@ -7,6 +7,7 @@
  * Si el widget no está disponible, se muestra el aviso previsto en la propuesta
  * y la salida hacia #contacto; nunca un control muerto.
  */
+const demoWidgetId = import.meta.env.PUBLIC_CHAT_WIDGET_ID ?? '';
 const suggestions = [
   '¿Cuál es vuestro horario?',
   '¿Dónde está la clínica?',
@@ -15,7 +16,7 @@ const suggestions = [
 ];
 ---
 
-<section id="demo" class="band demo-section bg-paper text-ink" data-demo>
+<section id="demo" class="band demo-section bg-paper text-ink" data-demo data-demo-widget-id={demoWidgetId}>
   <div class="shell grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
     <div class="lg:col-span-6">
       <h2 class="heading-section text-ink" data-reveal="mask">
@@ -147,7 +148,8 @@ const suggestions = [
    * el widget no llegó a cargar.
    */
   const section = document.querySelector<HTMLElement>('[data-demo]');
-  const launcher = () => document.querySelector<HTMLButtonElement>('.cc-widget-launcher:not([hidden])');
+  const demoWidgetId = section?.dataset.demoWidgetId ?? '';
+  const launcher = () => document.getElementById(`cc-widget-${demoWidgetId}-launcher`);
 
   const showFallback = (visible: boolean) => {
     section?.querySelector('[data-demo-fallback]')?.classList.toggle('hidden', !visible);
