@@ -67,7 +67,33 @@ const {
 
   function coordinateLaunchers() {
     launcher('demo')?.classList.add('cc-widget-launcher--demo');
+    if (pendingSalesContext) openSalesWithContext(pendingSalesContext);
   }
+
+  let pendingSalesContext: string | null = null;
+
+  function openSalesWithContext(message: string) {
+    const button = launcher('sales');
+    if (!button) {
+      pendingSalesContext = message;
+      return;
+    }
+    const id = publicIdFor('sales');
+    const panel = id ? document.getElementById(`cc-widget-${id}-panel`) : null;
+    if (panel instanceof HTMLIFrameElement && panel.dataset.salesContext !== message) {
+      const url = new URL(panel.src);
+      url.searchParams.set('context', message);
+      panel.src = url.toString();
+      panel.dataset.salesContext = message;
+    }
+    pendingSalesContext = null;
+    if (button.getAttribute('aria-expanded') !== 'true') button.click();
+  }
+
+  document.addEventListener('citydent:open-sales', (event) => {
+    const message = (event as CustomEvent<{ message?: string }>).detail?.message;
+    if (message) openSalesWithContext(message);
+  });
 
   document.addEventListener(
     'click',
