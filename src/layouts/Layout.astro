@@ -1,7 +1,7 @@
 ---
 /**
- * Layout base de CityDent
- * Marca: burbuja de chat + diente (docs/logo) · Mundo visual: DESIGN.md
+ * Layout base de UnionMolar
+ * Marca: diente con circuitos (public/logo) · Mundo visual: DESIGN.md
  * Incluye: GSAP ScrollTrigger, Lenis smooth scroll, estructura HTML base
  */
 import '../styles/global.css';
@@ -24,9 +24,9 @@ interface Props {
 }
 
 const {
-  title = 'CityDent | Asistente de IA para clínicas dentales',
+  title = 'UnionMolar | Asistente de IA para clínicas dentales',
   description = 'Asistente de IA para clínicas dentales: consultas administrativas en web y WhatsApp, con calendario de citas opcional. Prueba la demo y compara los planes.',
-  ogTitle = 'Lo más importante son tus pacientes. Conoce CityDent.',
+  ogTitle = 'Lo más importante son tus pacientes. Conoce UnionMolar.',
   ogDescription = 'Un asistente de IA para apoyar la atención de tu clínica dental. Pruébalo en una demostración interactiva.',
   /* Póster estático del hero (1920×960). No usar hero.jpg: se retiró porque
      intervenía en el salto de la animación; este WebP es la fuente vigente. */
@@ -38,7 +38,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 /* og:image / twitter:image exigen URL absoluta: los crawlers no resuelven relativas */
 const ogImageURL = new URL(ogImage, Astro.site);
 
-const appUrl = 'https://app.citydent.app';
+const appUrl = 'https://app.unionmolar.com';
 
 /* Nav principal (propuesta §3): cada href debe coincidir con un id real de la página */
 const navLinks = [
@@ -72,10 +72,9 @@ const footerLinks = [
     <!-- SEO -->
     <title>{title}</title>
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0C2641" />
+    <meta name="theme-color" content="#081F55" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -86,7 +85,7 @@ const footerLinks = [
     <meta property="og:image:height" content="960" />
     <meta property="og:image:alt" content="Profesional de una clínica dental sonríe con protección facial y prepara sus instrumentos" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:site_name" content="CityDent" />
+    <meta property="og:site_name" content="UnionMolar" />
     <meta property="og:locale" content="es_ES" />
 
     <!-- Twitter Card -->
@@ -95,13 +94,6 @@ const footerLinks = [
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageURL} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-
-    <!-- Privacy-friendly analytics by Plausible -->
-    <script is:inline async src="https://analytics.citydent.app/js/pa-xxqY-OcgG6H2xOJLpxxpQ.js"></script>
-    <script is:inline>
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
-    </script>
 
     <!-- Fuentes auto-alojadas en /public/fonts (ver global.css): sin CDN de terceros -->
 
@@ -117,14 +109,14 @@ const footerLinks = [
     <!-- Header fijo (propuesta §3) -->
     <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-ink/80 backdrop-blur-md">
       <nav class="container mx-auto flex items-center justify-between gap-4 px-5 py-3.5 md:px-6" aria-label="Principal">
-        <a href="#inicio" class="flex shrink-0 items-center gap-2.5" aria-label="CityDent — ir al inicio">
-          <img src="/favicon.svg" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
-          <span class="font-display text-2xl font-semibold tracking-tight text-white">
-            City<span class="gradient-text">Dent</span>
+        <a href="#inicio" class="flex shrink-0 items-center gap-2.5" aria-label="UnionMolar — ir al inicio">
+          <img src="/logo/icon-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
+          <span class="font-display text-2xl font-semibold tracking-tight">
+            <span class="text-brand-blue">Union</span><span class="text-brand-teal">Molar</span>
           </span>
         </a>
 
-        <ul class="hidden shrink-0 items-center gap-5 text-sm font-medium lg:flex xl:gap-7">
+        <ul class="hidden shrink-0 items-center gap-5 text-[0.9375rem] font-medium lg:flex xl:gap-7">
           {navLinks.map((link) => (
             <li>
               <a href={link.href} class="whitespace-nowrap text-white/85 transition-colors hover:text-brand-teal">
@@ -167,7 +159,7 @@ const footerLinks = [
       <!-- Menú móvil -->
       <ul
         id="mobile-nav"
-        class="hidden flex-col gap-1 border-t border-white/10 bg-ink px-5 py-4 text-sm font-medium lg:hidden"
+        class="hidden flex-col gap-1 border-t border-white/10 bg-ink px-5 py-4 text-base font-medium lg:hidden"
         data-mobile-nav
       >
         {navLinks.map((link) => (
@@ -224,14 +216,14 @@ const footerLinks = [
       <div class="footer-content text-shadow-hero container relative z-10 mx-auto w-full px-5 pb-8 md:px-6 lg:pb-14">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div class="max-w-sm">
-            <a href="#inicio" class="flex items-center gap-2.5" aria-label="CityDent — ir al inicio">
-              <img src="/favicon.svg" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
+            <a href="#inicio" class="flex items-center gap-2.5" aria-label="UnionMolar — ir al inicio">
+              <img src="/logo/icon-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
               <span class="font-display text-2xl font-semibold tracking-tight">
-                City<span class="gradient-text">Dent</span>
+                <span class="text-brand-blue">Union</span><span class="text-brand-teal">Molar</span>
               </span>
             </a>
             <p class="mt-4 text-base leading-relaxed text-white/90">
-              CityDent. Asistencia con IA para clínicas dentales. Atención personal donde más importa.
+              UnionMolar. Asistencia con IA para clínicas dentales. Atención personal donde más importa.
             </p>
           </div>
 
@@ -250,16 +242,16 @@ const footerLinks = [
 
         <div class="mt-6 border-t border-white/20 pt-5 lg:mt-12">
           <nav aria-label="Información legal">
-            <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-white/85">
+            <ul class="flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] text-white/85">
               <li><a href="/legal/aviso-legal" class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">Aviso legal</a></li>
               <li><a href="/legal/privacidad" class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">Privacidad</a></li>
               <li><a href="/legal/cookies" class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">Cookies</a></li>
               <li><a href="/legal/condiciones" class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">Condiciones del servicio</a></li>
-              <li><a href="mailto:soporte@citydent.app" class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">soporte@citydent.app</a></li>
+              <li><a href="mailto:soporte@unionmolar.com" class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">soporte@unionmolar.com</a></li>
             </ul>
           </nav>
-          <p class="mt-2 text-xs text-white/80">
-            © {new Date().getFullYear()} CityDent. Todos los derechos reservados.
+          <p class="mt-2 text-sm text-white/75">
+            © {new Date().getFullYear()} UnionMolar. Todos los derechos reservados.
           </p>
         </div>
       </div>
@@ -273,7 +265,7 @@ const footerLinks = [
       .footer-visual { object-position: 70% 20%; }
       .footer-content { padding-top: 55svh; }
       .footer-scrim {
-        background: linear-gradient(to bottom, rgba(12, 38, 65, .14), transparent 32%, rgba(12, 38, 65, .92) 76%, var(--color-ink));
+        background: linear-gradient(to bottom, rgba(8, 31, 85, .14), transparent 32%, rgba(8, 31, 85, .92) 76%, var(--color-ink));
       }
       .footer-scene[data-seq-active] { min-height: 250svh; }
       .footer-scene[data-seq-active] .footer-stage { position: sticky; top: 0; }
@@ -344,7 +336,7 @@ const footerLinks = [
           if (query) {
             const plan = new URLSearchParams(query).get('plan');
             if (plan) {
-              window.dispatchEvent(new CustomEvent('citydent:plan', { detail: plan }));
+              window.dispatchEvent(new CustomEvent('unionmolar:plan', { detail: plan }));
             }
           }
         });

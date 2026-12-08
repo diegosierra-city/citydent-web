@@ -55,7 +55,7 @@ const {
     script.dataset.publicId = dock.dataset.publicId ?? '';
     script.onerror = () => {
       dock.dataset.failed = 'true';
-      console.warn('[CityDent] No se pudo cargar el widget del chat desde', script.src);
+      console.warn('[UnionMolar] No se pudo cargar el widget del chat desde', script.src);
     };
     dock.appendChild(script);
   }
@@ -90,7 +90,7 @@ const {
     if (button.getAttribute('aria-expanded') !== 'true') button.click();
   }
 
-  document.addEventListener('citydent:open-sales', (event) => {
+  document.addEventListener('unionmolar:open-sales', (event) => {
     const message = (event as CustomEvent<{ message?: string }>).detail?.message;
     if (message) openSalesWithContext(message);
   });

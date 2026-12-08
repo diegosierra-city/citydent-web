@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const appUrl = 'https://app.citydent.app';
+const appUrl = 'https://app.unionmolar.com';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 /* Imagen social compartida con el layout principal (póster del hero, 1920×960) */
 const ogImageURL = new URL('/img/hero.webp', Astro.site);
@@ -29,10 +29,9 @@ const legalLinks = [
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0C2641" />
+    <meta name="theme-color" content="#081F55" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -40,7 +39,7 @@ const legalLinks = [
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:site_name" content="CityDent" />
+    <meta property="og:site_name" content="UnionMolar" />
     <meta property="og:locale" content="es_ES" />
 
     <!-- Twitter Card -->
@@ -48,29 +47,22 @@ const legalLinks = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
-
-    <!-- Privacy-friendly analytics by Plausible -->
-    <script is:inline async src="https://analytics.citydent.app/js/pa-xxqY-OcgG6H2xOJLpxxpQ.js"></script>
-    <script is:inline>
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
-    </script>
   </head>
 
   <body class="flex min-h-screen flex-col bg-paper text-ink">
     <header class="border-b border-white/10 bg-ink">
       <div class="shell flex items-center justify-between py-3.5">
-        <a href="/" class="flex items-center gap-2.5" aria-label="CityDent — volver a la web">
-          <img src="/favicon.svg" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
-          <span class="font-display text-2xl font-semibold tracking-tight text-white">
-            City<span class="gradient-text">Dent</span>
+        <a href="/" class="flex items-center gap-2.5" aria-label="UnionMolar — volver a la web">
+          <img src="/logo/icon-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
+          <span class="font-display text-2xl font-semibold tracking-tight">
+            <span class="text-brand-blue">Union</span><span class="text-brand-teal">Molar</span>
           </span>
         </a>
         <div class="flex items-center gap-5">
-          <a href={`${appUrl}/login`} class="text-sm font-medium text-white/85 transition-colors hover:text-brand-teal">
+          <a href={`${appUrl}/login`} class="text-[0.9375rem] font-medium text-white/85 transition-colors hover:text-brand-teal">
             Acceso a la aplicación
           </a>
-          <a href="/" class="text-sm font-medium text-white/85 transition-colors hover:text-brand-teal">
+          <a href="/" class="text-[0.9375rem] font-medium text-white/85 transition-colors hover:text-brand-teal">
             Volver a la web
           </a>
         </div>
@@ -86,7 +78,7 @@ const legalLinks = [
     <footer class="bg-ink text-white">
       <div class="shell py-8">
         <nav aria-label="Información legal">
-          <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-white/85">
+          <ul class="flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] text-white/85">
             {legalLinks.map((link) => (
               <li>
                 <a href={link.href} class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">
@@ -95,14 +87,14 @@ const legalLinks = [
               </li>
             ))}
             <li>
-              <a href="mailto:soporte@citydent.app" class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">
-                soporte@citydent.app
+              <a href="mailto:soporte@unionmolar.com" class="inline-flex min-h-11 items-center transition-colors hover:text-brand-teal">
+                soporte@unionmolar.com
               </a>
             </li>
           </ul>
         </nav>
-        <p class="mt-2 text-xs text-white/80">
-          © {new Date().getFullYear()} CityDent. Todos los derechos reservados.
+        <p class="mt-2 text-sm text-white/75">
+          © {new Date().getFullYear()} UnionMolar. Todos los derechos reservados.
         </p>
       </div>
     </footer>

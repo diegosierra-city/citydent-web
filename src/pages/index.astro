@@ -59,13 +59,13 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
       <div class="continuity-scrim absolute inset-0" aria-hidden="true"></div>
     </div>
 
-    <section class="opening-hero relative z-10 flex min-h-svh items-end md:items-center" aria-label="CityDent, asistencia para tu clínica">
+    <section class="opening-hero relative z-10 flex min-h-svh items-end md:items-center" aria-label="UnionMolar, asistencia para tu clínica">
       <div class="opening-copy container relative mx-auto w-full min-w-0 px-5 pt-28 pb-14 md:px-6 md:pt-32 md:pb-24">
         <!-- Copy directo sobre la foto: scrim localizado + sombra tipográfica -->
         <div class="max-w-md lg:max-w-xl" data-hero-copy>
           <!-- Etiqueta: deja clara la categoría del producto -->
           <p
-            class="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-brand-teal/50 bg-ink/45 px-3.5 py-1.5 text-[0.62rem] font-semibold tracking-[0.12em] text-brand-teal uppercase shadow-lg shadow-ink/30 backdrop-blur-sm sm:text-[0.7rem] sm:tracking-[0.16em]"
+            class="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-brand-teal/50 bg-ink/45 px-4 py-2 text-[0.8125rem] font-semibold tracking-[0.1em] text-brand-teal uppercase shadow-lg shadow-ink/30 backdrop-blur-sm sm:text-[0.875rem] sm:tracking-[0.12em]"
           >
             <span class="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
             Asistente de IA para clínicas dentales
@@ -78,7 +78,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
           </h1>
 
           <p class="text-shadow-hero mt-5 text-base leading-relaxed text-white/90 sm:text-lg">
-            CityDent responde consultas administrativas en tu web y WhatsApp con
+            UnionMolar responde consultas administrativas en tu web y WhatsApp con
             la información de tu clínica. Añade el calendario de citas para
             ofrecer horas disponibles y dejar que el paciente confirme su reserva.
           </p>
@@ -98,11 +98,11 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
             </a>
           </div>
 
-          <p class="text-shadow-hero mt-4 text-xs text-white/75">
+          <p class="text-shadow-hero mt-4 text-sm text-white/80">
             Demo real en esta página, con una clínica ficticia. Sin registro.
           </p>
 
-          <p class="text-shadow-hero mt-5 text-xs font-medium tracking-wide text-white/70">
+          <p class="text-shadow-hero mt-5 text-sm font-medium tracking-wide text-white/75">
             Web y WhatsApp · Calendario de citas opcional ·
             Puesta en marcha acompañada
           </p>
@@ -181,11 +181,11 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
       <div class="care-scrim absolute inset-0" aria-hidden="true"></div>
     </div>
 
-    <section id="citydent-responde" class="care-beat care-first relative" aria-labelledby="responde-heading">
+    <section id="unionmolar-responde" class="care-beat care-first relative" aria-labelledby="responde-heading">
       <div class="opening-copy care-copy container relative z-10 mx-auto flex flex-col justify-end px-5 md:px-6">
         <div class="care-message">
           <h2 id="responde-heading" class="text-shadow-display font-display text-4xl leading-[1.05] font-semibold text-balance text-white sm:text-5xl lg:text-[3.4rem]">
-            Mientras tú cuidas, <span class="text-brand-teal">CityDent responde.</span>
+            Mientras tú cuidas, <span class="text-brand-teal">UnionMolar responde.</span>
           </h2>
           <p class="text-shadow-hero mt-5 text-base leading-relaxed text-white/90 sm:text-lg">
             Horarios, ubicación, servicios y cómo pedir cita. Las consultas
@@ -214,7 +214,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
             Un apoyo para tu equipo. Más atención para tus pacientes.
           </h2>
           <p class="text-shadow-hero mt-5 text-base leading-relaxed text-white/90 sm:text-lg">
-            CityDent se encarga de parte de las consultas repetitivas. Tu equipo aporta
+            UnionMolar se encarga de parte de las consultas repetitivas. Tu equipo aporta
             lo que hace única a tu clínica: criterio, cercanía y trato personal.
           </p>
         </div>
@@ -264,7 +264,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   .care-message { max-width: 34rem; }
   .care-visual { object-position: 50% 40%; }
   .care-scrim {
-    background: linear-gradient(to top, rgba(12, 38, 65, .96), rgba(12, 38, 65, .72) 27%, rgba(12, 38, 65, 0) 64%);
+    background: linear-gradient(to top, rgba(8, 31, 85, .96), rgba(8, 31, 85, .72) 27%, rgba(8, 31, 85, 0) 64%);
   }
   [data-seq-active] .care-story { display: block; }
   [data-seq-active] .care-first { min-height: 200svh; }
@@ -273,7 +273,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   .opening-scrim { opacity: calc(1 - var(--care-tone, 0)); }
   .continuity-scrim {
     opacity: var(--care-tone, 0);
-    background: linear-gradient(to top, rgba(12, 38, 65, .96), rgba(12, 38, 65, .75) 27%, rgba(12, 38, 65, 0) 64%);
+    background: linear-gradient(to top, rgba(8, 31, 85, .96), rgba(8, 31, 85, .75) 27%, rgba(8, 31, 85, 0) 64%);
   }
 
   @media (max-width: 1023px) {

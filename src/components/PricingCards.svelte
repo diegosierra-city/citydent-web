@@ -31,8 +31,8 @@
 
   function planClasses(active) {
     return active
-      ? 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/70 bg-paper shadow-[0_20px_45px_-32px_rgba(12,38,65,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(12,38,65,0.55)]'
-      : 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/15 bg-paper shadow-[0_20px_45px_-32px_rgba(12,38,65,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(12,38,65,0.55)]';
+      ? 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/70 bg-paper shadow-[0_20px_45px_-32px_rgba(8,31,85,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(8,31,85,0.55)]'
+      : 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/15 bg-paper shadow-[0_20px_45px_-32px_rgba(8,31,85,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(8,31,85,0.55)]';
   }
 
   function headerClasses(active) {
@@ -49,8 +49,8 @@
 
   function chipClasses(active) {
     return active
-      ? 'inline-block rounded-full border border-brand-teal/60 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-teal'
-      : 'inline-block rounded-full border border-brand-deep/40 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-deep';
+      ? 'inline-block rounded-full border border-brand-teal/60 px-3 py-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-brand-teal'
+      : 'inline-block rounded-full border border-brand-deep/40 px-3 py-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-brand-deep';
   }
 
   function ctaClasses(active) {
@@ -115,19 +115,19 @@
 
         <div class="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 rounded-2xl bg-ink/[0.05] px-5 py-5">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-mist">Conversaciones / mes</p>
+            <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-mist">Conversaciones / mes</p>
             <p class="mt-1 font-display text-xl font-semibold tabular-nums">{price.conversations.toLocaleString('es-ES')}</p>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-mist">Operaciones de cita</p>
+            <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-mist">Operaciones de cita</p>
             <p class="mt-1 font-display text-xl font-semibold tabular-nums">{price.appointmentOperations === null ? 'No incluye' : price.appointmentOperations.toLocaleString('es-ES')}</p>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-mist">Canales</p>
+            <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-mist">Canales</p>
             <p class="mt-1 text-base font-semibold">Web + WhatsApp</p>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-mist">Permanencia</p>
+            <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-mist">Permanencia</p>
             <p class="mt-1 text-base font-semibold">Sin permanencia</p>
           </div>
         </div>

@@ -14,16 +14,16 @@ web
 
 ## Product Purpose
 
-CityDent es un asistente de IA para clínicas dentales. Responde a las preguntas habituales de la clínica (horarios, ubicación, servicios, cómo pedir cita) con la información que la propia clínica facilita, y guía al paciente hacia el siguiente paso: con agenda conectada, consulta las horas libres y deja una propuesta que el paciente confirma con un botón; sin ella, entrega el enlace de reservas configurado. En WhatsApp informa, pero no reserva. Su propósito comercial es que el equipo humano recupere tiempo para la atención personal. Éxito = la clínica entiende qué hace, lo prueba en la demo y solicita una propuesta.
+UnionMolar es un asistente de IA para clínicas dentales. Responde a las preguntas habituales de la clínica (horarios, ubicación, servicios, cómo pedir cita) con la información que la propia clínica facilita, y guía al paciente hacia el siguiente paso: con agenda conectada, consulta las horas libres y deja una propuesta que el paciente confirma con un botón; sin ella, entrega el enlace de reservas configurado. En WhatsApp informa, pero no reserva. Su propósito comercial es que el equipo humano recupere tiempo para la atención personal. Éxito = la clínica entiende qué hace, lo prueba en la demo y solicita una propuesta.
 
 ## Positioning
 
-«CityDent es el asistente de IA para clínicas dentales que responde con la información de tu clínica y guía a tus pacientes, para que tu equipo pueda centrarse en la atención personal.» La idea que ordena todo: **lo más importante son tus pacientes; la tecnología debe ayudarte a estar más presente para ellos.** No es un robot que sustituye a recepción ni una herramienta de decisión clínica.
+«UnionMolar es el asistente de IA para clínicas dentales que responde con la información de tu clínica y guía a tus pacientes, para que tu equipo pueda centrarse en la atención personal.» La idea que ordena todo: **lo más importante son tus pacientes; la tecnología debe ayudarte a estar más presente para ellos.** No es un robot que sustituye a recepción ni una herramienta de decisión clínica.
 
 ## Operating Context
 
 - Secuencia persuasiva de la landing: me reconoce → entiendo cómo ayuda → lo pruebo → comprendo sus límites → conozco el coste → solicito una propuesta.
-- Acciones: principal = probar CityDent en la propia página (#demo); comercial = solicitar propuesta (#contacto); apoyo = consultar módulos/alcance/precios (#precios).
+- Acciones: principal = probar UnionMolar en la propia página (#demo); comercial = solicitar propuesta (#contacto); apoyo = consultar módulos/alcance/precios (#precios).
 - La demo debe ser interactiva y sin formulario previo; el CTA del hero abre la misma experiencia que #demo (un único asistente, no dos flotantes).
 - Hosting compartido (Spaceship) sin SSH; build estático de Astro + islas Svelte; backend de contacto en PHP.
 
@@ -64,8 +64,8 @@ Terminología (es-ES, trato de «tú»): «clínica dental», «pedir cita», «
 
 ## Brand Commitments
 
-- Nombre: **CityDent**. Logotipo y marca gráfica en `docs/logo/` (burbuja de chat con diente + wordmark geométrico tipo Futura).
-- Colores de marca derivados del logo: navy `#0C2641`, azul `#1D91E4`, turquesa `#26BDC6`, degradado burbuja `#5AAEE0`→`#38C3C4`, gris `#494D56`.
+- Nombre: **UnionMolar** (renombrado el 2026-12-04; antes CityDent). Dominio público: `unionmolar.com`. Logotipo y variantes en `public/logo/` (diente con circuitos + wordmark «Union» azul / «Molar» turquesa). Hosts de producción migrados el 2026-12-08: `app.unionmolar.com`, `api.unionmolar.com`, `ea.unionmolar.com`, `panel.unionmolar.com`.
+- Colores de marca derivados del logo nuevo: navy `#081F55`, azul `#2E86F4`, turquesa `#17A8A5`, azul eléctrico sobre oscuro `#0C83F9`, degradado diente `#103F97`→`#45A3FA`→`#1CC1B9`, gris `#474E63`; stops profundos para texto blanco AA: `#1663CC`→`#0E8280` (CTA) y `#1256B0` (texto pequeño sobre blanco).
 - Tono: profesional, cercano y concreto.
 - Dirección visual fijada por el brief: continuidad tipo LUCENT — apertura inmersiva, protagonismo de la imagen, aparición progresiva del mensaje; un mensaje principal por escena; el scroll no bloquea demo/precios/contacto; sin sonido automático.
 
@@ -73,7 +73,7 @@ Terminología (es-ES, trato de «tú»): «clínica dental», «pedir cita», «
 
 - Brief de contenido autoritativo: `docs/propuesta-contenido-citydent.md` (fuente de todo el copy publicable y de las notas internas de honestidad).
 - Visuales reales: `docs/imagenes/01.jpg` (hero, profesional desde la perspectiva del paciente), `docs/imagenes/02.jpg` (plano abierto de clínica), `docs/videos/06.mp4` (apertura con zoom-out del gabinete) y `docs/videos/08.mp4` (pie, máster corregido sin el salto del último fotograma). Los personajes son ficticios, con rostros generados por IA: confirmadas las condiciones de uso, el material puede publicarse sin créditos de atribución.
-- Logo/icono: `docs/logo/citydent-logo.svg`, `docs/logo/Icon.png`.
+- Logo/icono: `public/logo/` (JPG originales + `icon-96.png`/`icon-512.png` extraídos con fondo transparente); favicon `public/favicon.png` y `public/apple-touch-icon.png`. El logo anterior queda en `docs/logo/` como histórico.
 - Demo interactiva existente (widget) integrada vía `src/components/ChatDock.astro`.
 - **Ausencias que NO deben fabricarse:** casos de éxito, testimonios, clientes, puntuaciones, benchmarks, precios concretos, certificaciones, identidad legal/domicilio reales (pendientes), imagen de tres profesionales (pendiente).
 

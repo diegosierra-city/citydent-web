@@ -1,5 +1,5 @@
 /**
- * Inicialización centralizada del scroll de CityDent.
+ * Inicialización centralizada del scroll de UnionMolar.
  *
  * Fuente única de GSAP / ScrollTrigger / Lenis para todo el proyecto.
  * Los componentes deben importar desde aquí en lugar de importar `gsap`

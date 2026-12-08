@@ -27,37 +27,32 @@
 }
 
 /* ============================================
-   CityDent Design Tokens
-   Marca: burbuja de chat + diente (docs/logo)
+   UnionMolar Design Tokens
+   Marca: diente con circuitos (public/logo)
    Ver DESIGN.md para el mundo visual completo
    ============================================ */
 
 @theme {
-  /* Tinta y campos oscuros (navy de marca) */
-  --color-ink: #0C2641;
-  --color-ink-soft: #12314f;
+  /* Tinta y campos oscuros (navy del logotipo, muestra #062164) */
+  --color-ink: #081F55;
+  --color-ink-soft: #102C6E;
 
-  /* Acento comprometido azul -> turquesa */
-  --color-brand-blue: #1D91E4;
-  --color-brand-teal: #26BDC6;
+  /* Acento comprometido azul -> turquesa (muestras del logo) */
+  --color-brand-blue: #2E86F4;
+  --color-brand-teal: #17A8A5;
   /* Mismo acento oscurecido: único azul apto para texto pequeño sobre blanco */
-  --color-brand-deep: #12608F;
+  --color-brand-deep: #1256B0;
+  /* Tonos profundos del acento: degradado CTA con texto blanco AA */
+  --color-brand-blue-deep: #1663CC;
+  --color-brand-teal-deep: #0E8280;
 
   /* Degradado burbuja (SOLO motivo del asistente/demo) */
-  --color-bubble-start: #5AAEE0;
-  --color-bubble-end: #38C3C4;
+  --color-bubble-start: #7CB9F4;
+  --color-bubble-end: #55CDC4;
 
   /* Neutros */
-  --color-mist: #494D56;
+  --color-mist: #474E63;
   --color-paper: #FFFFFF;
-
-  /* Compatibilidad con nombres previos usados por componentes */
-  --color-city-blue-900: #0C2641;
-  --color-city-blue-700: #1A4A6B;
-  --color-city-blue-500: #1D91E4;
-  --color-city-blue-50: #EFF8FE;
-  --color-city-teal-500: #26BDC6;
-  --color-city-teal-400: #38C3C4;
 
   /* Tipografía: display geométrica (eco de Futura del logo) + body humanista */
   --font-display: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
@@ -103,17 +98,10 @@ body {
    Utilidades de marca
    ============================================ */
 
-/* Texto con el acento azul -> turquesa */
-.gradient-text {
-  background: linear-gradient(135deg, var(--color-brand-blue) 0%, var(--color-brand-teal) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Superficie de acción principal (CTA) */
+/* Superficie de acción principal (CTA): acento azul -> turquesa en tonos
+   profundos para que el texto blanco mantenga contraste AA. */
 .gradient-cta {
-  background: linear-gradient(135deg, var(--color-brand-blue) 0%, var(--color-brand-teal) 100%);
+  background: linear-gradient(135deg, var(--color-brand-blue-deep) 0%, var(--color-brand-teal-deep) 100%);
 }
 
 /* Superficie del motivo burbuja (demo / asistente) */
@@ -130,10 +118,10 @@ body {
 .scrim-bottom {
   background: linear-gradient(
     to top,
-    rgba(12, 38, 65, 0.94) 0%,
-    rgba(12, 38, 65, 0.72) 26%,
-    rgba(12, 38, 65, 0.18) 52%,
-    rgba(12, 38, 65, 0) 72%
+    rgba(8, 31, 85, 0.94) 0%,
+    rgba(8, 31, 85, 0.72) 26%,
+    rgba(8, 31, 85, 0.18) 52%,
+    rgba(8, 31, 85, 0) 72%
   );
 }
 
@@ -141,9 +129,9 @@ body {
 .scrim-side {
   background: linear-gradient(
     to right,
-    rgba(12, 38, 65, 0.86) 0%,
-    rgba(12, 38, 65, 0.52) 42%,
-    rgba(12, 38, 65, 0) 80%
+    rgba(8, 31, 85, 0.86) 0%,
+    rgba(8, 31, 85, 0.52) 42%,
+    rgba(8, 31, 85, 0) 80%
   );
 }
 
@@ -151,17 +139,17 @@ body {
   .scrim-bottom {
     background: linear-gradient(
       to top,
-      rgba(12, 38, 65, 0.55) 0%,
-      rgba(12, 38, 65, 0.12) 30%,
-      rgba(12, 38, 65, 0) 55%
+      rgba(8, 31, 85, 0.55) 0%,
+      rgba(8, 31, 85, 0.12) 30%,
+      rgba(8, 31, 85, 0) 55%
     );
   }
   .scrim-side {
     background: linear-gradient(
       to right,
-      rgba(12, 38, 65, 0.82) 0%,
-      rgba(12, 38, 65, 0.5) 36%,
-      rgba(12, 38, 65, 0) 66%
+      rgba(8, 31, 85, 0.82) 0%,
+      rgba(8, 31, 85, 0.5) 36%,
+      rgba(8, 31, 85, 0) 66%
     );
   }
 }
@@ -172,14 +160,14 @@ body {
 */
 .text-shadow-hero {
   text-shadow:
-    0 1px 2px rgba(12, 38, 65, 0.85),
-    0 2px 18px rgba(12, 38, 65, 0.6);
+    0 1px 2px rgba(8, 31, 85, 0.85),
+    0 2px 18px rgba(8, 31, 85, 0.6);
 }
 
 .text-shadow-display {
   text-shadow:
-    0 2px 6px rgba(12, 38, 65, 0.8),
-    0 6px 34px rgba(12, 38, 65, 0.55);
+    0 2px 6px rgba(8, 31, 85, 0.8),
+    0 6px 34px rgba(8, 31, 85, 0.55);
 }
 
 /* Invitación al scroll: deriva suave (sin rebote) */
@@ -236,9 +224,9 @@ body {
 
 /* Etiqueta de sección. Uso limitado: una por sección como máximo. */
 .kicker {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -278,7 +266,7 @@ body {
 .bubble {
   border-radius: 1.15rem;
   padding: 0.8rem 1.05rem;
-  font-size: 0.975rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 

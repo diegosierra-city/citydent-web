@@ -6,9 +6,9 @@
   import { FALLBACK_PLANS, formatMoney, loadCommercialCatalog } from '../lib/commercialCatalog';
 
   const CHECKOUT_ENDPOINT =
-    import.meta.env.PUBLIC_COMMERCIAL_ENDPOINT ?? 'https://api.citydent.app/web/comercial/checkout';
+    import.meta.env.PUBLIC_COMMERCIAL_ENDPOINT ?? 'https://api.unionmolar.com/web/comercial/checkout';
   const QUOTE_ENDPOINT =
-    import.meta.env.PUBLIC_COMMERCIAL_QUOTE_ENDPOINT ?? 'https://api.citydent.app/web/comercial/cotizar';
+    import.meta.env.PUBLIC_COMMERCIAL_QUOTE_ENDPOINT ?? 'https://api.unionmolar.com/web/comercial/cotizar';
 
   const COUNTRIES = [
     { value: 'ES', label: 'España' },
@@ -64,12 +64,12 @@
 
   const fieldClass =
     'w-full rounded-[0.9rem] border bg-white px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-mist/55 focus:outline-none';
-  const fieldOk = 'border-ink/20 focus:border-brand-blue focus:shadow-[0_0_0_3px_rgba(29,145,228,0.22)]';
+  const fieldOk = 'border-ink/20 focus:border-brand-blue focus:shadow-[0_0_0_3px_rgba(46,134,244,0.25)]';
   const fieldBad = 'border-red-500/70 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.18)]';
-  const labelClass = 'mb-2 block text-sm font-semibold text-ink';
-  const hintClass = 'mt-2 text-xs leading-relaxed text-mist';
+  const labelClass = 'mb-2 block text-[0.9375rem] font-semibold text-ink';
+  const hintClass = 'mt-2 text-[0.8125rem] leading-relaxed text-mist';
   const chipClass =
-    'inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal has-[:focus-visible]:ring-offset-2';
+    'inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[0.9375rem] font-medium transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal has-[:focus-visible]:ring-offset-2';
   const chipOn = 'border-brand-blue bg-brand-blue/10 text-brand-deep';
   const chipOff = 'border-ink/20 text-ink hover:border-brand-blue/60';
 
@@ -92,7 +92,7 @@
     const countryLabel = COUNTRIES.find((item) => item.value === country)?.label ?? country;
     const planLabel = plans.find((item) => item.key === plan)?.shortName ?? 'Aún no lo he decidido';
     const channelLabel = CHANNELS.find((item) => item.value === channel)?.label ?? 'Web y WhatsApp';
-    document.dispatchEvent(new CustomEvent('citydent:open-sales', {
+    document.dispatchEvent(new CustomEvent('unionmolar:open-sales', {
       detail: {
         reason,
         message: `Necesito orientación comercial. Plan: ${planLabel}. País: ${countryLabel}. Canal: ${channelLabel}.`,
@@ -105,7 +105,7 @@
     const fromQuery = new URLSearchParams(location.search);
     const initialPlan = fromHash.get('plan') ?? fromQuery.get('plan') ?? '';
     if (navigator.language.toLowerCase().startsWith('en')) country = 'US';
-    window.addEventListener('citydent:plan', (event) => {
+    window.addEventListener('unionmolar:plan', (event) => {
       if (plans.some((option) => option.key === event.detail)) plan = event.detail;
     });
     detectCountryCode().then((code) => {
@@ -259,7 +259,7 @@
   <div
     bind:this={successPanel}
     tabindex="-1"
-    class="rounded-[1.5rem] border border-brand-teal/40 bg-white p-7 text-center shadow-[0_30px_80px_-50px_rgba(12,38,65,0.7)] focus:outline-none md:p-10"
+    class="rounded-[1.5rem] border border-brand-teal/40 bg-white p-7 text-center shadow-[0_30px_80px_-50px_rgba(8,31,85,0.7)] focus:outline-none md:p-10"
     role="status"
     aria-live="polite"
   >
@@ -273,7 +273,7 @@
         : 'Tu pedido está guardado. Te avisaremos cuando el pago con Creem esté disponible para tu país.'}
     </p>
     {#if savedOrder?.token}
-      <p class="mt-4 text-xs text-mist">Referencia: {savedOrder.token}</p>
+      <p class="mt-4 text-sm text-mist">Referencia: {savedOrder.token}</p>
     {/if}
     {#if savedOrder?.provider !== 'wompi'}
       <button class="mt-6 rounded-full border border-ink/25 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink/5" type="button" onclick={retryCheckout} disabled={isLoading}>
@@ -283,7 +283,7 @@
   </div>
 {:else}
   <form
-    class="rounded-[1.5rem] border border-ink/12 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(12,38,65,0.7)] md:p-9"
+    class="rounded-[1.5rem] border border-ink/12 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(8,31,85,0.7)] md:p-9"
     method="post"
     onsubmit={handleSubmit}
     novalidate
@@ -294,8 +294,8 @@
       <input type="text" id="c-website" name="website" tabindex="-1" autocomplete="off" bind:value={honeypot} />
     </div>
 
-    <h3 class="font-display text-2xl font-semibold text-ink">Contrata CityDent</h3>
-    <p class="mt-3 mb-7 text-sm leading-relaxed text-mist">Elige el plan, revisa el importe y paga la puesta en marcha. Incluye la configuración y las pruebas hasta el inicio del mes siguiente. Sin propuestas manuales.</p>
+    <h3 class="font-display text-2xl font-semibold text-ink">Contrata UnionMolar</h3>
+    <p class="mt-3 mb-7 text-[0.9375rem] leading-relaxed text-mist">Elige el plan, revisa el importe y paga la puesta en marcha. Incluye la configuración y las pruebas hasta el inicio del mes siguiente. Sin propuestas manuales.</p>
 
     <fieldset>
       <legend class={labelClass}>Plan <span class="text-brand-deep">*</span></legend>
@@ -377,7 +377,7 @@
     <div class="mt-6 rounded-[1rem] border border-brand-teal/30 bg-brand-teal/[0.06] p-5" aria-live="polite">
       <div class="flex items-center justify-between gap-3">
         <h4 class="font-display text-lg font-semibold text-ink">Resumen del pedido</h4>
-        {#if quoteLoading}<span class="text-xs text-mist">Calculando…</span>{/if}
+        {#if quoteLoading}<span class="text-sm text-mist">Calculando…</span>{/if}
       </div>
       {#if quote}
         <dl class="mt-4 space-y-2 text-sm">
@@ -392,12 +392,12 @@
             <dd class="font-display text-xl font-semibold tabular-nums text-ink">{formatMoney(quote.totalDueNowCents, quote.currency)}</dd>
           </div>
         </dl>
-        <p class="mt-3 text-xs leading-relaxed text-mist">
+        <p class="mt-3 text-[0.8125rem] leading-relaxed text-mist">
           {quote.currency === 'COP' ? 'Impuestos incluidos. ' : ''}
           La puesta en marcha cubre la configuración y las pruebas hasta el inicio del mes siguiente. La primera mensualidad se cobrará entonces por adelantado.
         </p>
         {#if !quote.checkoutAvailable}
-          <p class="mt-3 rounded-lg bg-white/70 p-3 text-xs leading-relaxed text-ink">El pago con Creem para este país estará disponible próximamente. Puedes guardar el pedido sin cargo.</p>
+          <p class="mt-3 rounded-lg bg-white/70 p-3 text-[0.8125rem] leading-relaxed text-ink">El pago con Creem para este país estará disponible próximamente. Puedes guardar el pedido sin cargo.</p>
         {/if}
       {:else if quoteError}
         <p class="mt-3 text-sm text-red-700">{quoteError}</p>
@@ -406,7 +406,7 @@
       {/if}
     </div>
 
-    <label class="mt-6 flex items-start gap-3 text-sm leading-relaxed text-ink">
+    <label class="mt-6 flex items-start gap-3 text-[0.9375rem] leading-relaxed text-ink">
       <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-brand-blue" bind:checked={termsAccepted} onchange={() => clearFieldError('terms')} />
       <span>
         Acepto las <a href="/legal/condiciones" class="underline underline-offset-2 hover:text-brand-deep">Condiciones del servicio</a>,
@@ -436,9 +436,9 @@
       {/if}
     </button>
 
-    <p class="mt-4 text-center text-xs leading-relaxed text-mist">
+    <p class="mt-4 text-center text-[0.8125rem] leading-relaxed text-mist">
       Usaremos tus datos para gestionar el pedido y la puesta en marcha. No incluyas información de pacientes.
-      Dudas: <a href="mailto:soporte@citydent.app" class="underline underline-offset-2 hover:text-brand-deep">soporte@citydent.app</a>.
+      Dudas: <a href="mailto:soporte@unionmolar.com" class="underline underline-offset-2 hover:text-brand-deep">soporte@unionmolar.com</a>.
     </p>
   </form>
 {/if}

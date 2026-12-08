@@ -1,5 +1,5 @@
 export const CATALOG_ENDPOINT =
-  import.meta.env.PUBLIC_COMMERCIAL_CATALOG_ENDPOINT ?? 'https://api.citydent.app/web/comercial/catalogo';
+  import.meta.env.PUBLIC_COMMERCIAL_CATALOG_ENDPOINT ?? 'https://api.unionmolar.com/web/comercial/catalogo';
 
 export type CommercialCountry = 'CO' | 'ES' | 'US';
 export type CommercialPrice = {
