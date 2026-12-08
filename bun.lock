@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "citydent-web",
+      "name": "unionmolar-web",
       "dependencies": {
         "@astrojs/sitemap": "^3.7.4",
         "@astrojs/svelte": "^9.0.1",

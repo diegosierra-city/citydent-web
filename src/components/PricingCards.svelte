@@ -31,8 +31,8 @@
 
   function planClasses(active) {
     return active
-      ? 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/70 bg-paper shadow-[0_20px_45px_-32px_rgba(8,31,85,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(8,31,85,0.55)]'
-      : 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/15 bg-paper shadow-[0_20px_45px_-32px_rgba(8,31,85,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(8,31,85,0.55)]';
+      ? 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/70 bg-white shadow-[0_20px_45px_-32px_rgba(18,36,88,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(18,36,88,0.55)]'
+      : 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/15 bg-white shadow-[0_20px_45px_-32px_rgba(18,36,88,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(18,36,88,0.55)]';
   }
 
   function headerClasses(active) {

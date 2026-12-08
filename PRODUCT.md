@@ -64,8 +64,8 @@ Terminología (es-ES, trato de «tú»): «clínica dental», «pedir cita», «
 
 ## Brand Commitments
 
-- Nombre: **UnionMolar** (renombrado el 2026-12-04; antes CityDent). Dominio público: `unionmolar.com`. Logotipo y variantes en `public/logo/` (diente con circuitos + wordmark «Union» azul / «Molar» turquesa). Hosts de producción migrados el 2026-12-08: `app.unionmolar.com`, `api.unionmolar.com`, `ea.unionmolar.com`, `panel.unionmolar.com`.
-- Colores de marca derivados del logo nuevo: navy `#081F55`, azul `#2E86F4`, turquesa `#17A8A5`, azul eléctrico sobre oscuro `#0C83F9`, degradado diente `#103F97`→`#45A3FA`→`#1CC1B9`, gris `#474E63`; stops profundos para texto blanco AA: `#1663CC`→`#0E8280` (CTA) y `#1256B0` (texto pequeño sobre blanco).
+- Nombre: **UnionMolar** (renombrado el 2026-12-04; antes CityDent). Dominio público: `unionmolar.com`. Logotipo v2 (2026-12-06) y variantes en `public/logo/`: diente de dos mitades navy/turquesa con burbuja de chat + wordmark «Union» / «Molar» + tagline «AI DENTAL ASSISTANT». Hosts de producción migrados el 2026-12-08: `app.unionmolar.com`, `api.unionmolar.com`, `ea.unionmolar.com`, `panel.unionmolar.com`.
+- Colores de marca (muestreados del logo v2, dúo): navy `#122458`, turquesa `#23B2AC`, crema de superficie `#F6F7F2`; azul real `#2E63B8` sólo para el wordmark «Union» sobre oscuro (variante oscura del logo); gris de apoyo `#566073`. Aptos para texto/interactivo: `#1B4E9E` (texto pequeño sobre claro) y `#0C7A75` (acento interactivo y extremo del CTA `#16407F`→`#0C7A75` con texto blanco AA). El azul eléctrico anterior (`#2E86F4`) queda retirado.
 - Tono: profesional, cercano y concreto.
 - Dirección visual fijada por el brief: continuidad tipo LUCENT — apertura inmersiva, protagonismo de la imagen, aparición progresiva del mensaje; un mensaje principal por escena; el scroll no bloquea demo/precios/contacto; sin sonido automático.
 
@@ -73,7 +73,7 @@ Terminología (es-ES, trato de «tú»): «clínica dental», «pedir cita», «
 
 - Brief de contenido autoritativo: `docs/propuesta-contenido-citydent.md` (fuente de todo el copy publicable y de las notas internas de honestidad).
 - Visuales reales: `docs/imagenes/01.jpg` (hero, profesional desde la perspectiva del paciente), `docs/imagenes/02.jpg` (plano abierto de clínica), `docs/videos/06.mp4` (apertura con zoom-out del gabinete) y `docs/videos/08.mp4` (pie, máster corregido sin el salto del último fotograma). Los personajes son ficticios, con rostros generados por IA: confirmadas las condiciones de uso, el material puede publicarse sin créditos de atribución.
-- Logo/icono: `public/logo/` (JPG originales + `icon-96.png`/`icon-512.png` extraídos con fondo transparente); favicon `public/favicon.png` y `public/apple-touch-icon.png`. El logo anterior queda en `docs/logo/` como histórico.
+- Logo/icono: `public/logo/` — JPG del logo v2 (`UnionMolar_isotipo.jpg`, `UnionMolar_horizontal.jpg`, `UnionMolar_horizontal_fondo_negro.jpg`, `UnionMolar_gris_fondo_negro.jpg`, `UnionMolar_horizontal_gris.jpg`, `UnionMolar_isotipo_texto.jpg`) + los JPG del logo v1 como histórico. Iconos extraídos del v2: `icon-96.png`/`icon-512.png` (variante clara, mosaico crema para header sobre `#F6F7F2`) e `icon-dark-96.png`/`icon-dark-512.png` (fondo transparente para pie oscuro). Favicon `public/favicon.png` y `public/apple-touch-icon.png` regenerados desde la variante clara.
 - Demo interactiva existente (widget) integrada vía `src/components/ChatDock.astro`.
 - **Ausencias que NO deben fabricarse:** casos de éxito, testimonios, clientes, puntuaciones, benchmarks, precios concretos, certificaciones, identidad legal/domicilio reales (pendientes), imagen de tres profesionales (pendiente).
 

@@ -359,7 +359,7 @@ try {
     const active = height >= 600;
     await waitFor(`document.querySelector('.opening[data-scene-seq]').hasAttribute('data-seq-active') === ${active}`);
     assert.equal(await evalJS("document.querySelector('.opening[data-scene-seq]').hasAttribute('data-seq-active')"), active);
-    for (const id of ['citydent-responde', 'equipo']) {
+    for (const id of ['unionmolar-responde', 'equipo']) {
       await evalJS(`scrollTo(0, document.getElementById('${id}').getBoundingClientRect().top + scrollY)`);
       await sleep(700);
       const layout = await evalJS(`(() => {

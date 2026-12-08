@@ -31,7 +31,7 @@ const legalLinks = [
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#081F55" />
+    <meta name="theme-color" content="#F6F7F2" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -49,20 +49,20 @@ const legalLinks = [
     <meta name="twitter:image" content={ogImageURL} />
   </head>
 
-  <body class="flex min-h-screen flex-col bg-paper text-ink">
-    <header class="border-b border-white/10 bg-ink">
+  <body class="flex min-h-screen flex-col bg-cream text-ink">
+    <header class="border-b border-ink/10 bg-cream">
       <div class="shell flex items-center justify-between py-3.5">
         <a href="/" class="flex items-center gap-2.5" aria-label="UnionMolar — volver a la web">
-          <img src="/logo/icon-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
+          <img src="/logo/icon-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9 rounded-[0.4rem]" />
           <span class="font-display text-2xl font-semibold tracking-tight">
-            <span class="text-brand-blue">Union</span><span class="text-brand-teal">Molar</span>
+            <span class="text-ink">Union</span><span class="text-brand-teal">Molar</span>
           </span>
         </a>
         <div class="flex items-center gap-5">
-          <a href={`${appUrl}/login`} class="text-[0.9375rem] font-medium text-white/85 transition-colors hover:text-brand-teal">
+          <a href={`${appUrl}/login`} class="text-[0.9375rem] font-medium text-ink/85 transition-colors hover:text-brand-teal-deep">
             Acceso a la aplicación
           </a>
-          <a href="/" class="text-[0.9375rem] font-medium text-white/85 transition-colors hover:text-brand-teal">
+          <a href="/" class="text-[0.9375rem] font-medium text-ink/85 transition-colors hover:text-brand-teal-deep">
             Volver a la web
           </a>
         </div>
@@ -75,7 +75,7 @@ const legalLinks = [
       </div>
     </main>
 
-    <footer class="bg-ink text-white">
+    <footer class="bg-ink text-white" data-on-dark>
       <div class="shell py-8">
         <nav aria-label="Información legal">
           <ul class="flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] text-white/85">

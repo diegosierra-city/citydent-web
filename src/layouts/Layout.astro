@@ -74,7 +74,7 @@ const footerLinks = [
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#081F55" />
+    <meta name="theme-color" content="#F6F7F2" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -106,20 +106,20 @@ const footerLinks = [
   </head>
 
   <body class="flex min-h-screen flex-col">
-    <!-- Header fijo (propuesta §3) -->
-    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-ink/80 backdrop-blur-md">
+    <!-- Header fijo (propuesta §3): superficie crema del logo, nav en navy -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-ink/10 bg-cream">
       <nav class="container mx-auto flex items-center justify-between gap-4 px-5 py-3.5 md:px-6" aria-label="Principal">
         <a href="#inicio" class="flex shrink-0 items-center gap-2.5" aria-label="UnionMolar — ir al inicio">
-          <img src="/logo/icon-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
+          <img src="/logo/icon-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9 rounded-[0.4rem]" />
           <span class="font-display text-2xl font-semibold tracking-tight">
-            <span class="text-brand-blue">Union</span><span class="text-brand-teal">Molar</span>
+            <span class="text-ink">Union</span><span class="text-brand-teal">Molar</span>
           </span>
         </a>
 
         <ul class="hidden shrink-0 items-center gap-5 text-[0.9375rem] font-medium lg:flex xl:gap-7">
           {navLinks.map((link) => (
             <li>
-              <a href={link.href} class="whitespace-nowrap text-white/85 transition-colors hover:text-brand-teal">
+              <a href={link.href} class="whitespace-nowrap text-ink/85 transition-colors hover:text-brand-teal-deep">
                 {link.label}
               </a>
             </li>
@@ -127,7 +127,7 @@ const footerLinks = [
           <li>
             <a
               href={`${appUrl}/login`}
-              class="whitespace-nowrap text-white/85 transition-colors hover:text-brand-teal"
+              class="whitespace-nowrap text-ink/85 transition-colors hover:text-brand-teal-deep"
             >
               Acceso clientes
             </a>
@@ -144,7 +144,7 @@ const footerLinks = [
 
         <button
           type="button"
-          class="text-white lg:hidden"
+          class="text-ink lg:hidden"
           aria-label="Abrir menú"
           aria-expanded="false"
           aria-controls="mobile-nav"
@@ -159,18 +159,18 @@ const footerLinks = [
       <!-- Menú móvil -->
       <ul
         id="mobile-nav"
-        class="hidden flex-col gap-1 border-t border-white/10 bg-ink px-5 py-4 text-base font-medium lg:hidden"
+        class="hidden flex-col gap-1 border-t border-ink/10 bg-cream px-5 py-4 text-base font-medium lg:hidden"
         data-mobile-nav
       >
         {navLinks.map((link) => (
           <li>
-            <a href={link.href} class="block rounded-lg px-3 py-2.5 text-white/90 hover:bg-white/10">
+            <a href={link.href} class="block rounded-lg px-3 py-2.5 text-ink/90 hover:bg-ink/5">
               {link.label}
             </a>
           </li>
         ))}
         <li>
-          <a href={`${appUrl}/login`} class="block rounded-lg px-3 py-2.5 text-white/90 hover:bg-white/10">
+          <a href={`${appUrl}/login`} class="block rounded-lg px-3 py-2.5 text-ink/90 hover:bg-ink/5">
             Acceso a la aplicación
           </a>
         </li>
@@ -191,6 +191,7 @@ const footerLinks = [
     <footer
       id="pie"
       class="footer-scene relative isolate bg-ink text-white"
+      data-on-dark
       data-scene-seq
       data-seq-base="/img/secuencia-03"
       data-seq-count={footerCount}
@@ -217,7 +218,7 @@ const footerLinks = [
         <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div class="max-w-sm">
             <a href="#inicio" class="flex items-center gap-2.5" aria-label="UnionMolar — ir al inicio">
-              <img src="/logo/icon-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
+              <img src="/logo/icon-dark-96.png" alt="" aria-hidden="true" width="36" height="36" class="h-9 w-9" />
               <span class="font-display text-2xl font-semibold tracking-tight">
                 <span class="text-brand-blue">Union</span><span class="text-brand-teal">Molar</span>
               </span>
@@ -265,7 +266,7 @@ const footerLinks = [
       .footer-visual { object-position: 70% 20%; }
       .footer-content { padding-top: 55svh; }
       .footer-scrim {
-        background: linear-gradient(to bottom, rgba(8, 31, 85, .14), transparent 32%, rgba(8, 31, 85, .92) 76%, var(--color-ink));
+        background: linear-gradient(to bottom, rgba(18, 36, 88, .14), transparent 32%, rgba(18, 36, 88, .92) 76%, var(--color-ink));
       }
       .footer-scene[data-seq-active] { min-height: 250svh; }
       .footer-scene[data-seq-active] .footer-stage { position: sticky; top: 0; }

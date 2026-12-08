@@ -10,6 +10,7 @@
   role="region"
   aria-label="Aviso de cookies"
   class="fixed inset-x-0 bottom-20 z-40 border-t border-white/15 bg-ink/95 text-white backdrop-blur-md lg:bottom-0"
+  data-on-dark
 >
   <div class="shell cookie-notice-shell flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
     <p class="text-sm leading-relaxed text-white/90">
@@ -40,7 +41,7 @@
 </style>
 
 <script>
-  const KEY = 'cd-cookie-notice-v1';
+  const KEY = 'um-cookie-notice-v1';
   const bar = document.querySelector<HTMLElement>('[data-cookie-notice]');
   const dismiss = document.querySelector<HTMLButtonElement>('[data-cookie-notice-dismiss]');
 

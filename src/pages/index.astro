@@ -28,6 +28,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   <div
     id="inicio"
     class="opening relative isolate bg-ink"
+    data-on-dark
     data-scene-seq
     data-seq-base="/img/secuencia-04"
     data-seq-count={seqCount}
@@ -86,7 +87,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#demo"
-              class="gradient-cta rounded-full px-7 py-3.5 text-center font-semibold text-white shadow-lg shadow-brand-blue/25 transition-transform hover:scale-[1.03]"
+              class="gradient-cta rounded-full px-7 py-3.5 text-center font-semibold text-white shadow-lg shadow-brand-teal/25 transition-transform hover:scale-[1.03]"
             >
               Probar la demo
             </a>
@@ -264,7 +265,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   .care-message { max-width: 34rem; }
   .care-visual { object-position: 50% 40%; }
   .care-scrim {
-    background: linear-gradient(to top, rgba(8, 31, 85, .96), rgba(8, 31, 85, .72) 27%, rgba(8, 31, 85, 0) 64%);
+    background: linear-gradient(to top, rgba(18, 36, 88, .96), rgba(18, 36, 88, .72) 27%, rgba(18, 36, 88, 0) 64%);
   }
   [data-seq-active] .care-story { display: block; }
   [data-seq-active] .care-first { min-height: 200svh; }
@@ -273,7 +274,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   .opening-scrim { opacity: calc(1 - var(--care-tone, 0)); }
   .continuity-scrim {
     opacity: var(--care-tone, 0);
-    background: linear-gradient(to top, rgba(8, 31, 85, .96), rgba(8, 31, 85, .75) 27%, rgba(8, 31, 85, 0) 64%);
+    background: linear-gradient(to top, rgba(18, 36, 88, .96), rgba(18, 36, 88, .75) 27%, rgba(18, 36, 88, 0) 64%);
   }
 
   @media (max-width: 1023px) {

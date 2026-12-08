@@ -28,30 +28,32 @@
 
 /* ============================================
    UnionMolar Design Tokens
-   Marca: diente con circuitos (public/logo)
+   Marca: diente con burbuja de chat (public/logo)
    Ver DESIGN.md para el mundo visual completo
    ============================================ */
 
 @theme {
-  /* Tinta y campos oscuros (navy del logotipo, muestra #062164) */
-  --color-ink: #081F55;
-  --color-ink-soft: #102C6E;
+  /* Tinta y campos oscuros: navy del logotipo nuevo (muestra #122458) */
+  --color-ink: #122458;
+  --color-ink-soft: #2C4A7C;
 
-  /* Acento comprometido azul -> turquesa (muestras del logo) */
-  --color-brand-blue: #2E86F4;
-  --color-brand-teal: #17A8A5;
-  /* Mismo acento oscurecido: único azul apto para texto pequeño sobre blanco */
-  --color-brand-deep: #1256B0;
-  /* Tonos profundos del acento: degradado CTA con texto blanco AA */
-  --color-brand-blue-deep: #1663CC;
-  --color-brand-teal-deep: #0E8280;
+  /* Dúo del logotipo: azul real de la variante oscura + turquesa.
+     El azul eléctrico de la versión anterior queda retirado. */
+  --color-brand-blue: #2E63B8;
+  --color-brand-teal: #23B2AC;
+  /* Azul profundo: único tono azul apto para texto pequeño sobre blanco */
+  --color-brand-deep: #1B4E9E;
+  /* Tonos profundos del dúo: degradado CTA con texto blanco AA */
+  --color-brand-blue-deep: #16407F;
+  --color-brand-teal-deep: #0C7A75;
 
   /* Degradado burbuja (SOLO motivo del asistente/demo) */
-  --color-bubble-start: #7CB9F4;
-  --color-bubble-end: #55CDC4;
+  --color-bubble-start: #8FB4E8;
+  --color-bubble-end: #64CDC7;
 
-  /* Neutros */
-  --color-mist: #474E63;
+  /* Neutros y superficies */
+  --color-mist: #566073;
+  --color-cream: #F6F7F2;
   --color-paper: #FFFFFF;
 
   /* Tipografía: display geométrica (eco de Futura del logo) + body humanista */
@@ -78,7 +80,7 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--color-ink);
-  background: var(--color-paper);
+  background: var(--color-cream);
   overflow-x: clip;
 }
 
@@ -89,9 +91,15 @@ body {
 
 /* Foco visible y consistente en toda la página */
 :focus-visible {
-  outline: 3px solid var(--color-brand-teal);
+  outline: 3px solid var(--color-brand-teal-deep);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Sobre superficies oscuras el turquesa profundo no alcanza 3:1; allí manda el turquesa de marca */
+[data-on-dark] :focus-visible,
+[data-on-dark]:focus-visible {
+  outline-color: var(--color-brand-teal);
 }
 
 /* ============================================
@@ -118,10 +126,10 @@ body {
 .scrim-bottom {
   background: linear-gradient(
     to top,
-    rgba(8, 31, 85, 0.94) 0%,
-    rgba(8, 31, 85, 0.72) 26%,
-    rgba(8, 31, 85, 0.18) 52%,
-    rgba(8, 31, 85, 0) 72%
+    rgba(18, 36, 88, 0.94) 0%,
+    rgba(18, 36, 88, 0.72) 26%,
+    rgba(18, 36, 88, 0.18) 52%,
+    rgba(18, 36, 88, 0) 72%
   );
 }
 
@@ -129,9 +137,9 @@ body {
 .scrim-side {
   background: linear-gradient(
     to right,
-    rgba(8, 31, 85, 0.86) 0%,
-    rgba(8, 31, 85, 0.52) 42%,
-    rgba(8, 31, 85, 0) 80%
+    rgba(18, 36, 88, 0.86) 0%,
+    rgba(18, 36, 88, 0.52) 42%,
+    rgba(18, 36, 88, 0) 80%
   );
 }
 
@@ -139,17 +147,17 @@ body {
   .scrim-bottom {
     background: linear-gradient(
       to top,
-      rgba(8, 31, 85, 0.55) 0%,
-      rgba(8, 31, 85, 0.12) 30%,
-      rgba(8, 31, 85, 0) 55%
+      rgba(18, 36, 88, 0.55) 0%,
+      rgba(18, 36, 88, 0.12) 30%,
+      rgba(18, 36, 88, 0) 55%
     );
   }
   .scrim-side {
     background: linear-gradient(
       to right,
-      rgba(8, 31, 85, 0.82) 0%,
-      rgba(8, 31, 85, 0.5) 36%,
-      rgba(8, 31, 85, 0) 66%
+      rgba(18, 36, 88, 0.82) 0%,
+      rgba(18, 36, 88, 0.5) 36%,
+      rgba(18, 36, 88, 0) 66%
     );
   }
 }
@@ -160,14 +168,14 @@ body {
 */
 .text-shadow-hero {
   text-shadow:
-    0 1px 2px rgba(8, 31, 85, 0.85),
-    0 2px 18px rgba(8, 31, 85, 0.6);
+    0 1px 2px rgba(18, 36, 88, 0.85),
+    0 2px 18px rgba(18, 36, 88, 0.6);
 }
 
 .text-shadow-display {
   text-shadow:
-    0 2px 6px rgba(8, 31, 85, 0.8),
-    0 6px 34px rgba(8, 31, 85, 0.55);
+    0 2px 6px rgba(18, 36, 88, 0.8),
+    0 6px 34px rgba(18, 36, 88, 0.55);
 }
 
 /* Invitación al scroll: deriva suave (sin rebote) */

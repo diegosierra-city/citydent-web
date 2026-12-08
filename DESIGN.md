@@ -4,22 +4,23 @@
 
 Direction contract (hero / apertura):
 - THESIS: la apertura es una única escena fotográfica inmersiva vista desde el sillón del paciente; el mensaje se revela sobre ella. Rechaza el hero SaaS por defecto (titular centrado + 3 tarjetas + blobs de degradado).
-- OWN-WORLD: navy clínico profundo como tinta y campo de contraste; un único acento comprometido azul→turquesa; motivo recurrente del diente con circuitos del logo; blancos fotográficos cálidos.
+- OWN-WORLD: navy clínico profundo como tinta y campo de contraste sobre crema del logo; dúo comprometido navy+turquesa con el turquesa como único acento vivo; motivo recurrente del diente con burbuja de chat del logo; blancos fotográficos cálidos.
 - STORY: el visitante ve a una clínica real desde el punto de vista del paciente, entiende de inmediato que se vende un asistente de IA para clínicas y acciona «Probar UnionMolar».
 - FIRST VIEWPORT: foto a sangre con scrim navy localizado anclado a la izquierda/abajo; columna de texto alineada a la izquierda (~46% izquierdo) directamente sobre la imagen, con sombra tipográfica para contraste; rostro e instrumentos despejados; cue de scroll discreto.
 - FORM: hero fotográfico inmersivo con texto asimétrico a la izquierda, scrim localizado y sombra tipográfica: sin recuadro contenedor sobre la foto.
 
 ## Color
 
-Estrategia: **Committed** — el navy de marca carga los campos grandes (scrims, header al hacer scroll, footer, panel de texto móvil); el acento azul→turquesa se reserva para acciones y énfasis; el resto es blanco fotográfico/neutro clínico. Paleta muestreada del logotipo UnionMolar (`public/logo/`).
+Estrategia: **Committed** — el dúo del logotipo gobierna: navy `#122458` carga los campos grandes (scrims, bandas oscuras, footer) y el turquesa `#23B2AC` es el único acento vivo (énfasis sobre oscuro, wordmark «Molar»); sobre claro el interactivo baja a turquesa profundo. El header es claro (crema), no navy. Paleta muestreada del logotipo UnionMolar v2 (`Agencia/logo/`, JPG en `public/logo/`).
 
-- `--color-ink` / navy: `#081F55` (tinta principal y campos oscuros; muestra del wordmark «Union» `#062164`).
-- `--color-brand-blue`: `#2E86F4`; `--color-brand-teal`: `#17A8A5`. Acento = degradado blue→teal (135deg).
-- `--color-brand-deep`: `#1256B0` — único azul apto para texto pequeño sobre blanco.
-- `--color-brand-blue-deep` `#1663CC` → `--color-brand-teal-deep` `#0E8280`: degradado de los CTA con texto blanco AA.
-- `--color-bubble-start` `#7CB9F4` → `--color-bubble-end` `#55CDC4`: SOLO para el motivo burbuja (demo/asistente), nunca como fondo de página.
-- Neutros: blanco cálido de fondo `#FFFFFF`, gris de apoyo `#474E63`.
-- Prohibido: neon sobre negro, glassmorphism generalizado, blobs de degradado decorativos, terracota/cream editorial.
+- `--color-ink` / navy: `#122458` (tinta principal y campos oscuros; muestreado del isotipo).
+- `--color-brand-teal`: `#23B2AC` (turquesa del logo; acento sobre oscuro y wordmark «Molar»; 2,4:1 sobre crema → logo/wordmark únicamente, exento como marca).
+- `--color-brand-deep`: `#1B4E9E` — azul apto para texto pequeño sobre blanco/crema (8:1). `--color-brand-teal-deep` `#0C7A75` (5,2:1): único acento interactivo sobre claro (enlaces, foco, bordes activos) y extremo del degradado CTA con texto blanco AA.
+- `--color-brand-blue`: `#2E63B8` — SOLO el wordmark «Union» sobre oscuro (variante oscura del logo). El azul eléctrico `#2E86F4` queda retirado.
+- CTA: degradado 135deg `--color-brand-blue-deep` `#16407F` → `--color-brand-teal-deep` `#0C7A75`, texto blanco AA.
+- `--color-bubble-start` `#8FB4E8` → `--color-bubble-end` `#64CDC7`: SOLO para el motivo burbuja (demo/asistente), nunca como fondo de página.
+- Neutros: crema de superficie `#F6F7F2` (fondo del body, header y bandas claras), blanco de tarjeta `#FFFFFF`, gris de apoyo `#566073`.
+- Prohibido: neon sobre negro, glassmorphism generalizado, blobs de degradado decorativos, terracota; azul eléctrico como acento.
 
 ## Typography
 
@@ -28,11 +29,11 @@ Estrategia: **Committed** — el navy de marca carga los campos grandes (scrims,
 - Jerarquía: H1 display grande con leading apretado (~1.05); apoyo body ~1.125–1.25rem leading relajado; etiquetas en body semibold con tracking amplio y versales donde corresponda.
 - Escala unificada de texto pequeño: microetiquetas y notas ≥ 0.8125rem (13px); apoyo y navegación ≥ 0.875–0.9375rem (14–15px); cuerpo ≥ 1rem. Prohibido bajar de 13px en cualquier texto visible.
 - Un único H1 por página; titulares de sección con jerarquía coherente.
-- Wordmark: «Union» en azul de marca y «Molar» en turquesa, en color sólido (fiel al logo). El degradado en texto queda retirado; nunca en titulares, métricas ni énfasis de cuerpo (ahí se usa color sólido de acento).
+- Wordmark: «Union» + «Molar» en color sólido, fiel a las variantes del logo: sobre crema (header) «Union» en navy `#122458` y «Molar» en turquesa `#23B2AC`; sobre oscuro (footer) «Union» en azul real `#2E63B8` de la variante oscura y «Molar» en turquesa. El degradado en texto queda retirado; nunca en titulares, métricas ni énfasis de cuerpo (ahí se usa color sólido de acento).
 
 ## Form & motif
 
-- Motivo de marca: el **diente con circuitos** del logo (`public/logo/icon-96.png` en header y pie). Las burbujas de chat con radios asimétricos se reservan a los contenedores del asistente/demo y a las pills de etiqueta. No aplicar radio uniforme a todo.
+- Motivo de marca: el **diente con burbuja de chat** del logo (isotipo de dos mitades navy/turquesa con burbuja blanca). `public/logo/icon-96.png` (variante clara, mosaico crema) en header; `public/logo/icon-dark-96.png` (fondo transparente) en pie. Las burbujas de chat con radios asimétricos se reservan a los contenedores del asistente/demo y a las pills de etiqueta. No aplicar radio uniforme a todo.
 - Botones: pill (radio completo) para CTA principales; el primario lleva el acento blue→teal en tonos profundos; el secundario es contorno sobre el campo activo.
 - Composición: asimétrica y fotográfica; el texto nunca tapa rostros ni instrumentos; scrims localizados (degradado direccional) en lugar de velos opacos sobre toda la imagen. El copy del hero vive directamente sobre la foto con sombra tipográfica (sin panel-caja); los contenedores tipo burbuja se reservan al asistente/demo.
 

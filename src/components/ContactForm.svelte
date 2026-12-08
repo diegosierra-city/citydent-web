@@ -63,15 +63,15 @@
   const includesAppointments = $derived(selectedPlan?.prices[country]?.appointmentOperations != null);
 
   const fieldClass =
-    'w-full rounded-[0.9rem] border bg-white px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-mist/55 focus:outline-none';
-  const fieldOk = 'border-ink/20 focus:border-brand-blue focus:shadow-[0_0_0_3px_rgba(46,134,244,0.25)]';
+    'w-full rounded-[0.9rem] border bg-white px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-mist focus:outline-none';
+  const fieldOk = 'border-ink/20 focus:border-brand-teal-deep focus:shadow-[0_0_0_3px_rgba(12,122,117,0.28)]';
   const fieldBad = 'border-red-500/70 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.18)]';
   const labelClass = 'mb-2 block text-[0.9375rem] font-semibold text-ink';
   const hintClass = 'mt-2 text-[0.8125rem] leading-relaxed text-mist';
   const chipClass =
-    'inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[0.9375rem] font-medium transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal has-[:focus-visible]:ring-offset-2';
-  const chipOn = 'border-brand-blue bg-brand-blue/10 text-brand-deep';
-  const chipOff = 'border-ink/20 text-ink hover:border-brand-blue/60';
+    'inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[0.9375rem] font-medium transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal-deep has-[:focus-visible]:ring-offset-2';
+  const chipOn = 'border-brand-teal-deep bg-brand-teal/12 text-brand-deep';
+  const chipOff = 'border-ink/20 text-ink hover:border-brand-teal-deep/60';
 
   async function showSuccess() {
     status = STATUS.SUCCESS;
@@ -259,7 +259,7 @@
   <div
     bind:this={successPanel}
     tabindex="-1"
-    class="rounded-[1.5rem] border border-brand-teal/40 bg-white p-7 text-center shadow-[0_30px_80px_-50px_rgba(8,31,85,0.7)] focus:outline-none md:p-10"
+    class="rounded-[1.5rem] border border-brand-teal/40 bg-white p-7 text-center shadow-[0_30px_80px_-50px_rgba(18,36,88,0.7)] focus:outline-none md:p-10"
     role="status"
     aria-live="polite"
   >
@@ -283,7 +283,7 @@
   </div>
 {:else}
   <form
-    class="rounded-[1.5rem] border border-ink/12 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(8,31,85,0.7)] md:p-9"
+    class="rounded-[1.5rem] border border-ink/12 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(18,36,88,0.7)] md:p-9"
     method="post"
     onsubmit={handleSubmit}
     novalidate
@@ -407,7 +407,7 @@
     </div>
 
     <label class="mt-6 flex items-start gap-3 text-[0.9375rem] leading-relaxed text-ink">
-      <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-brand-blue" bind:checked={termsAccepted} onchange={() => clearFieldError('terms')} />
+      <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-brand-teal-deep" bind:checked={termsAccepted} onchange={() => clearFieldError('terms')} />
       <span>
         Acepto las <a href="/legal/condiciones" class="underline underline-offset-2 hover:text-brand-deep">Condiciones del servicio</a>,
         la <a href="/legal/privacidad" class="underline underline-offset-2 hover:text-brand-deep">Política de privacidad</a>
@@ -425,7 +425,7 @@
     <button
       type="submit"
       disabled={isLoading || !quote || quoteLoading}
-      class="gradient-cta mt-7 w-full rounded-full px-8 py-4 font-semibold text-white shadow-lg shadow-brand-blue/25 transition-transform duration-150 hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+      class="gradient-cta mt-7 w-full rounded-full px-8 py-4 font-semibold text-white shadow-lg shadow-brand-teal/25 transition-transform duration-150 hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
     >
       {#if isLoading}
         <span class="inline-flex items-center justify-center gap-2"><span class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span> Preparando tu pedido…</span>
