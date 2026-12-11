@@ -2,40 +2,247 @@
 /* Aviso informativo de cookies: la web no instala cookies de analítica ni
    publicidad (verificado en navegador). Sólo almacenamiento técnico propio y,
    al abrir la demo, la conexión con el asistente. No hay nada opcional que
-   rechazar, por eso el aviso informa y se cierra, sin muro de consentimiento. */
+   rechazar, por eso el aviso informa y se cierra, sin muro de consentimiento.
+   La galleta es una muela del mismo crema que el header (#F6F7F2): el aviso
+   vive en el campo navy del pie para que esa pieza clara tenga contraste. */
 ---
 
 <div
   data-cookie-notice
   role="region"
   aria-label="Aviso de cookies"
-  class="fixed inset-x-0 bottom-20 z-40 border-t border-white/15 bg-ink/95 text-white backdrop-blur-md lg:bottom-0"
+  class="cookie-card"
   data-on-dark
 >
-  <div class="shell cookie-notice-shell flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-    <p class="text-sm leading-relaxed text-white/90">
-      Usamos almacenamiento técnico propio para recordar este aviso. Medimos las visitas
-      con Plausible, sin cookies ni seguimiento entre sitios. No usamos cookies de analítica
-      ni publicidad; la demo y el asistente se conectan con nuestros propios servicios.
-      <a href="/legal/cookies" class="underline underline-offset-3 hover:text-brand-teal">Política de cookies</a>.
-    </p>
-    <button
-      type="button"
-      data-cookie-notice-dismiss
-      class="shrink-0 rounded-full border border-white/30 px-5 py-2 text-sm font-semibold transition-colors hover:border-brand-teal hover:text-brand-teal"
-    >
+  <script is:inline>
+    /* Se resuelve durante el parseo, antes de pintar la tarjeta: quien ya la
+       cerró no ve un destello. Sin JS el aviso se queda visible. */
+    try {
+      if (localStorage.getItem('um-cookie-notice-v1')) {
+        document.currentScript?.closest('[data-cookie-notice]')?.remove();
+      }
+    } catch {}
+  </script>
+
+  <svg
+    class="cookie-art"
+    viewBox="0 0 120 104"
+    width="104"
+    height="90"
+    role="img"
+    aria-label="Galleta con forma de muela"
+  >
+    <defs>
+      <mask id="um-cookie-bite">
+        <rect width="120" height="104" fill="#fff" />
+        <circle cx="93" cy="24" r="15" fill="#000" />
+        <circle cx="104" cy="43" r="10" fill="#000" />
+      </mask>
+    </defs>
+
+    <g mask="url(#um-cookie-bite)">
+      <!-- Muela: corona de dos cúspides y dos raíces cortas. La primera copia,
+           desplazada y más oscura, es el grosor de la galleta. -->
+      <path
+        d="M16 40C16 24 30 12 46 19c4 3 10 3 14 0 16-7 40 5 40 21 0 14-4 21-6 28-1 8-2 16-6 21-4 5-16 4-20-2-2-6-4-13-10-13s-8 7-10 13c-4 6-16 7-20 2-4-5-5-13-6-21-2-7-6-14-6-28Z"
+        transform="translate(0 4)"
+        fill="#D8DECC"
+      />
+      <path
+        d="M16 40C16 24 30 12 46 19c4 3 10 3 14 0 16-7 40 5 40 21 0 14-4 21-6 28-1 8-2 16-6 21-4 5-16 4-20-2-2-6-4-13-10-13s-8 7-10 13c-4 6-16 7-20 2-4-5-5-13-6-21-2-7-6-14-6-28Z"
+        fill="#F6F7F2"
+      />
+      <!-- Pepitas: navy del logo, la misma tinta del aviso -->
+      <g fill="#122458">
+        <rect x="-5.2" y="-4" width="10.4" height="8" rx="2.8" transform="translate(38 38) rotate(-20)" />
+        <rect x="-4.6" y="-3.6" width="9.2" height="7.2" rx="2.5" transform="translate(62 31) rotate(24)" />
+        <rect x="-5" y="-3.9" width="10" height="7.8" rx="2.7" transform="translate(52 53) rotate(8)" />
+        <rect x="-3.8" y="-3.1" width="7.6" height="6.2" rx="2.1" transform="translate(32 58) rotate(-30)" />
+        <rect x="-4.2" y="-3.4" width="8.4" height="6.8" rx="2.3" transform="translate(74 50) rotate(32)" />
+        <rect x="-3.3" y="-2.7" width="6.6" height="5.4" rx="1.9" transform="translate(58 65) rotate(-12)" />
+      </g>
+    </g>
+
+    <!-- Migas del mordisco -->
+    <g fill="#F6F7F2">
+      <circle cx="104" cy="58" r="3" />
+      <circle cx="112" cy="70" r="2.1" />
+      <circle cx="101" cy="72" r="1.7" />
+    </g>
+  </svg>
+
+  <h2 class="cookie-title">Cookies</h2>
+
+  <p class="cookie-text">
+    Sólo usamos almacenamiento técnico propio para recordar este aviso.
+    Medimos las visitas con Umami, sin cookies ni seguimiento entre sitios.
+  </p>
+
+  <div class="cookie-actions">
+    <a href="/legal/cookies" class="cookie-btn cookie-btn--ghost">Ver política</a>
+    <button type="button" class="cookie-btn cookie-btn--primary" data-cookie-notice-dismiss>
       Entendido
     </button>
   </div>
 </div>
 
 <style>
-  /* .shell vive fuera de las capas de Tailwind y su padding-inline gana a las
-     utilidades pr-*: el hueco para el botón del widget se reserva aquí.
-     21rem = ancho máximo del launcher (18rem) + su margen (1.25rem) + aire. */
-  @media (min-width: 1024px) {
-    .cookie-notice-shell {
-      padding-right: 21rem;
+  .cookie-card {
+    position: fixed;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 40;
+    width: min(21.5rem, calc(100vw - 2.5rem));
+    padding: 1.1rem 1.25rem 1.15rem;
+    border-radius: 1rem;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    /* El filete separa la tarjeta cuando queda sobre el pie, que es del mismo navy. */
+    border: 1px solid rgba(246, 247, 242, 0.16);
+    box-shadow:
+      0 2px 6px rgba(18, 36, 88, 0.22),
+      0 22px 44px -18px rgba(18, 36, 88, 0.55);
+  }
+
+  /* Por debajo de lg el launcher del chat ocupa la esquina inferior derecha:
+     la tarjeta sube para no taparlo. */
+  @media (max-width: 1023px) {
+    .cookie-card {
+      bottom: 5.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cookie-card {
+      animation: cookie-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .cookie-card[data-leaving] {
+      animation: none;
+      opacity: 0;
+      transform: translateY(0.5rem);
+      transition:
+        opacity 220ms ease,
+        transform 220ms ease;
+    }
+  }
+
+  @keyframes cookie-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .cookie-art {
+    display: block;
+    margin: 0 auto 0.35rem;
+  }
+
+  .cookie-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: #fff;
+  }
+
+  .cookie-text {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    text-align: center;
+    color: rgba(246, 247, 242, 0.88);
+  }
+
+  .cookie-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .cookie-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .cookie-btn--ghost {
+    border: 1px solid rgba(246, 247, 242, 0.38);
+    background: transparent;
+    color: var(--color-cream);
+  }
+
+  .cookie-btn--ghost:hover {
+    border-color: var(--color-brand-teal);
+    color: var(--color-brand-teal);
+  }
+
+  .cookie-btn--primary {
+    border: 1px solid var(--color-brand-teal);
+    background: var(--color-brand-teal);
+    color: var(--color-ink);
+  }
+
+  .cookie-btn--primary:hover {
+    border-color: #4cc9c3;
+    background: #4cc9c3;
+  }
+
+  /* En móvil la composición pasa a horizontal: apilada tapaba el contenido.
+     Va al final para ganar a las reglas base de arriba. */
+  @media (max-width: 640px) {
+    .cookie-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 0.85rem;
+      align-items: center;
+      padding: 0.9rem 1rem 1rem;
+    }
+
+    .cookie-art {
+      grid-row: 1 / span 2;
+      width: 68px;
+      height: 59px;
+      margin: 0;
+    }
+
+    .cookie-title {
+      align-self: end;
+      font-size: 1.15rem;
+      text-align: left;
+    }
+
+    .cookie-text {
+      align-self: start;
+      margin-top: 0.2rem;
+      text-align: left;
+    }
+
+    .cookie-actions {
+      grid-column: 1 / -1;
+      margin-top: 0.85rem;
     }
   }
 </style>
@@ -45,22 +252,14 @@
   const bar = document.querySelector<HTMLElement>('[data-cookie-notice]');
   const dismiss = document.querySelector<HTMLButtonElement>('[data-cookie-notice-dismiss]');
 
-  const read = () => {
-    try {
-      return localStorage.getItem(KEY);
-    } catch {
-      return null;
-    }
-  };
-
-  if (read()) bar?.remove();
-
   dismiss?.addEventListener('click', () => {
     try {
       localStorage.setItem(KEY, '1');
     } catch {
       /* Sin almacenamiento disponible el aviso vuelve a aparecer: es informativo. */
     }
-    bar?.remove();
+    if (!bar) return;
+    bar.dataset.leaving = 'true';
+    setTimeout(() => bar.remove(), 240);
   });
 </script>

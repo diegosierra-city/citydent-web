@@ -44,6 +44,14 @@
   let termsAccepted = $state(false);
   let honeypot = $state('');
 
+  // Cupón: `couponInput` es lo que escribe el visitante y `appliedCoupon` sólo
+  // el código ya validado por la API. El descuento nunca se calcula aquí; lo
+  // devuelve /cotizar, que es la misma cifra que se cobrará en el checkout.
+  let couponInput = $state('');
+  let appliedCoupon = $state('');
+  let couponChecking = $state(false);
+  let couponError = $state('');
+
   let status = $state(STATUS.IDLE);
   let formError = $state('');
   let fieldErrors = $state({});
@@ -59,6 +67,10 @@
   const isLoading = $derived(status === STATUS.LOADING);
   const totalLabel = $derived(quote ? formatMoney(quote.totalDueNowCents, quote.currency) : '');
   const checkoutAvailable = $derived(quote?.checkoutAvailable ?? false);
+  // Puesta en marcha al 100 % de descuento: no hay nada que cobrar, así que el
+  // pedido nace pagado y el botón no puede decir «pagar».
+  const isFreeOrder = $derived(quote != null && quote.totalDueNowCents === 0);
+  const orderPaid = $derived(savedOrder?.status === 'paid');
   const selectedPlan = $derived(plans.find((item) => item.key === plan));
   const includesAppointments = $derived(selectedPlan?.prices[country]?.appointmentOperations != null);
 
@@ -124,6 +136,7 @@
   $effect(() => {
     const selectedPlan = plan;
     const selectedCountry = country;
+    const coupon = appliedCoupon;
     if (!selectedPlan || !selectedCountry) return;
     const controller = new AbortController();
     quoteLoading = true;
@@ -131,7 +144,7 @@
     fetch(QUOTE_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plan: selectedPlan, country: selectedCountry }),
+      body: JSON.stringify({ plan: selectedPlan, country: selectedCountry, ...(coupon ? { coupon } : {}) }),
       signal: controller.signal,
     })
       .then(async (response) => {
@@ -147,6 +160,39 @@
       .finally(() => { if (!controller.signal.aborted) quoteLoading = false; });
     return () => controller.abort();
   });
+
+  // El cupón se valida en una petición propia antes de entrar en la cotización.
+  // Si se hiciera dentro del $effect, un código inválido dejaría `quote` en null
+  // y deshabilitaría el botón de envío: el visitante se quedaría bloqueado por
+  // un cupón que simplemente no existe.
+  async function applyCoupon() {
+    const code = couponInput.trim().toUpperCase();
+    if (!code || !plan) return;
+    couponChecking = true;
+    couponError = '';
+    try {
+      const response = await fetch(QUOTE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan, country, coupon: code }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error ?? 'El cupón no es válido.');
+      appliedCoupon = code;
+      couponInput = '';
+    } catch (error) {
+      appliedCoupon = '';
+      couponError = error instanceof Error ? error.message : 'El cupón no es válido.';
+    } finally {
+      couponChecking = false;
+    }
+  }
+
+  function removeCoupon() {
+    appliedCoupon = '';
+    couponError = '';
+    couponInput = '';
+  }
 
   function clearFieldError(field) {
     if (!fieldErrors[field]) return;
@@ -205,6 +251,7 @@
       software: includesAppointments && software.trim() ? software.trim() : undefined,
       message: message.trim(),
       termsAccepted: true,
+      coupon: appliedCoupon || undefined,
       idempotencyKey: '',
       website: honeypot,
     };
@@ -266,16 +313,20 @@
     <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full gradient-cta text-white" aria-hidden="true">
       <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" /></svg>
     </span>
-    <h3 class="mt-5 font-display text-2xl font-semibold text-ink">Pedido guardado</h3>
+    <h3 class="mt-5 font-display text-2xl font-semibold text-ink">{orderPaid ? 'Acceso activado' : 'Pedido guardado'}</h3>
     <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-mist">
-      {savedOrder?.provider === 'wompi'
-        ? 'Tu pedido está preparado. Continúa el pago para activar la configuración.'
-        : 'Tu pedido está guardado. Te avisaremos cuando el pago con Creem esté disponible para tu país.'}
+      {#if orderPaid}
+        Tu acceso a UnionMolar ya está activo. En breve recibirás en tu correo el enlace para entrar en app.unionmolar.com y asignar tu clave.
+      {:else if savedOrder?.provider === 'wompi'}
+        Tu pedido está preparado. Continúa el pago para activar la configuración.
+      {:else}
+        Tu pedido está guardado. Estamos cambiando nuestro proveedor de pagos para tu país: te enviaremos por correo las instrucciones para completarlo.
+      {/if}
     </p>
     {#if savedOrder?.token}
       <p class="mt-4 text-sm text-mist">Referencia: {savedOrder.token}</p>
     {/if}
-    {#if savedOrder?.provider !== 'wompi'}
+    {#if !orderPaid && savedOrder?.provider !== 'wompi'}
       <button class="mt-6 rounded-full border border-ink/25 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink/5" type="button" onclick={retryCheckout} disabled={isLoading}>
         Reintentar pago
       </button>
@@ -374,6 +425,45 @@
       <textarea id="c-message" name="message" rows="3" maxlength="2000" placeholder="Cuéntanos qué consultas se repiten más en tu clínica…" class="{fieldClass} resize-none {fieldOk}" bind:value={message}></textarea>
     </div>
 
+    <div class="mt-6">
+      {#if appliedCoupon}
+        <div class="flex items-center justify-between gap-3 rounded-[1rem] border border-brand-teal/40 bg-brand-teal/[0.08] px-4 py-3">
+          <p class="text-[0.9375rem] font-semibold text-brand-deep">Cupón {appliedCoupon} aplicado</p>
+          <button type="button" class="text-sm font-semibold text-ink underline underline-offset-2 hover:text-brand-deep" onclick={removeCoupon} disabled={isLoading}>Quitar</button>
+        </div>
+      {:else}
+        <label for="c-coupon" class={labelClass}>¿Tienes un cupón? <span class="font-normal text-mist">(opcional)</span></label>
+        <div class="flex flex-wrap gap-2">
+          <input
+            id="c-coupon"
+            name="coupon"
+            maxlength="40"
+            autocomplete="off"
+            placeholder="Código de descuento"
+            aria-invalid={Boolean(couponError)}
+            aria-describedby="c-coupon-error"
+            class="{fieldClass} max-w-[14rem] uppercase {couponError ? fieldBad : fieldOk}"
+            bind:value={couponInput}
+            oninput={() => { couponError = ''; }}
+            onkeydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); applyCoupon(); } }}
+          />
+          <button
+            type="button"
+            onclick={applyCoupon}
+            disabled={couponChecking || !plan || !couponInput.trim()}
+            class="rounded-[0.9rem] border border-brand-teal-deep px-5 py-3 text-[0.9375rem] font-semibold text-brand-deep transition-colors duration-150 hover:bg-brand-teal/10 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {couponChecking ? 'Comprobando…' : 'Aplicar'}
+          </button>
+        </div>
+        {#if couponError}
+          <p id="c-coupon-error" class="mt-2 text-sm text-red-700" role="alert">{couponError}</p>
+        {:else}
+          <p class={hintClass}>Se aplica sobre la puesta en marcha. Elige un plan antes de validar el código.</p>
+        {/if}
+      {/if}
+    </div>
+
     <div class="mt-6 rounded-[1rem] border border-brand-teal/30 bg-brand-teal/[0.06] p-5" aria-live="polite">
       <div class="flex items-center justify-between gap-3">
         <h4 class="font-display text-lg font-semibold text-ink">Resumen del pedido</h4>
@@ -383,8 +473,10 @@
         <dl class="mt-4 space-y-2 text-sm">
           {#each quote.lines as line}
             <div class="flex items-start justify-between gap-4">
-              <dt class="text-mist">{line.label}</dt>
-              <dd class="shrink-0 font-medium tabular-nums text-ink">{formatMoney(line.amountCents, quote.currency)}</dd>
+              <dt class={line.amountCents < 0 ? 'font-medium text-brand-deep' : 'text-mist'}>{line.label}</dt>
+              <dd class="shrink-0 font-medium tabular-nums {line.amountCents < 0 ? 'text-brand-deep' : 'text-ink'}">
+                {line.amountCents < 0 ? `−${formatMoney(-line.amountCents, quote.currency)}` : formatMoney(line.amountCents, quote.currency)}
+              </dd>
             </div>
           {/each}
           <div class="flex items-center justify-between gap-4 border-t border-ink/10 pt-3 text-base">
@@ -394,10 +486,14 @@
         </dl>
         <p class="mt-3 text-[0.8125rem] leading-relaxed text-mist">
           {quote.currency === 'COP' ? 'Impuestos incluidos. ' : ''}
-          La puesta en marcha cubre la configuración y las pruebas hasta el inicio del mes siguiente. La primera mensualidad se cobrará entonces por adelantado.
+          {#if isFreeOrder}
+            Tu cupón cubre la puesta en marcha: hoy no hay nada que pagar y el acceso queda activo al enviar el formulario. La primera mensualidad se cobrará al inicio del mes siguiente.
+          {:else}
+            La puesta en marcha cubre la configuración y las pruebas hasta el inicio del mes siguiente. La primera mensualidad se cobrará entonces por adelantado.
+          {/if}
         </p>
-        {#if !quote.checkoutAvailable}
-          <p class="mt-3 rounded-lg bg-white/70 p-3 text-[0.8125rem] leading-relaxed text-ink">El pago con Creem para este país estará disponible próximamente. Puedes guardar el pedido sin cargo.</p>
+        {#if !quote.checkoutAvailable && !isFreeOrder}
+          <p class="mt-3 rounded-lg bg-white/70 p-3 text-[0.8125rem] leading-relaxed text-ink">Estamos cambiando nuestro proveedor de pagos para este país. Puedes guardar el pedido sin cargo: tu acceso quedará activo y te enviaremos por correo las instrucciones para pagar.</p>
         {/if}
       {:else if quoteError}
         <p class="mt-3 text-sm text-red-700">{quoteError}</p>
@@ -429,12 +525,27 @@
     >
       {#if isLoading}
         <span class="inline-flex items-center justify-center gap-2"><span class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span> Preparando tu pedido…</span>
+      {:else if isFreeOrder}
+        Activar mi acceso sin coste
       {:else if checkoutAvailable}
         Contratar y pagar {totalLabel}
       {:else}
-        Guardar pedido para pago con Creem
+        Guardar mi pedido
       {/if}
     </button>
+
+    {#if checkoutAvailable && !isFreeOrder}
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[0.8125rem] leading-relaxed text-mist">
+        <svg class="h-4 w-4 shrink-0 text-brand-teal-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6l-7-3Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.8 1.8 3.4-3.6" />
+        </svg>
+        <span>Pago seguro con</span>
+        <img src="/img/wompi.svg" alt="Wompi" width="316" height="74" class="h-[18px] w-auto" />
+        <span>de Bancolombia.</span>
+        <span>Los datos de tu tarjeta viajan cifrados y nunca se guardan en UnionMolar.</span>
+      </div>
+    {/if}
 
     <p class="mt-4 text-center text-[0.8125rem] leading-relaxed text-mist">
       Usaremos tus datos para gestionar el pedido y la puesta en marcha. No incluyas información de pacientes.
